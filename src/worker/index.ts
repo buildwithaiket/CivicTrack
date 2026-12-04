@@ -1,3 +1,11 @@
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
+  run(): Promise<unknown>;
+}
+interface D1Database { prepare(sql: string): D1PreparedStatement; }
+interface Fetcher { fetch(request: Request): Promise<Response>; }
 interface Env { DB: D1Database; ASSETS: Fetcher; }
 type Role = "citizen" | "officer" | "admin";
 interface SessionUser { id: string; name: string; email: string; role: Role; department_id: string | null; department_name?: string; }

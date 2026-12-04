@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "civictrack-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "a090c0a0-55ee-428f-94dd-2de5521072f7",
       "migrations_dir": "migrations"
     }
   ]
